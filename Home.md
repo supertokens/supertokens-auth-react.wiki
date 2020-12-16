@@ -8,6 +8,11 @@ Guidelines for development
 
 Describes how testing works
 
-### [Styles](https://github.com/supertokens/supertokens-core/wiki/styles)
+
+### [Architecture](https://github.com/supertokens/supertokens-auth-react/wiki/architecture)
+
+Describes the architecture of the library.
+
+### [Styles](https://github.com/supertokens/supertokens-auth-react/wiki/styles)
 
 Describes how styling works. Guidelines to add new components to any theme.

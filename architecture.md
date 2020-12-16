@@ -91,7 +91,7 @@
 │   │   |  *    - Merging the styles provided by the user with the theme's styles
 │   │   |  *    - Propagating the styles to child components without polluting the props.
 │   │   |  * 
-│   │   |  *  Note that the FormBase is also used by supertokens/supertokens-react-themes
+│   │   |  *  Note that the StyleContext is also used by supertokens/supertokens-react-themes
 │   │   |  * 
 │   │   |  *  More details in the style wiki.
 │   │   |  */
@@ -138,6 +138,3 @@
 │    */
 └── validators.ts
 ```
-
-
-## Themes

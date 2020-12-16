@@ -11,13 +11,13 @@ This will run the static test application on http://localhost:3031
 The test application entry point is `test/react-test-app/src/App.js`. 
 It contains a NavBar that can be used to view different configuration of the widget:
 
-* http://localhost:3031/auth?router=no-router => Base widget without using `react-router-dom` for routing.
-* http://localhost:3031/auth => Base widget using `react-router-dom` for routing.
-* http://localhost:3031/auth?theme=dark => Base widget with dark theme.
-* http://localhost:3031/custom-supertokens-login => Custom route
-* http://localhost:3031/dashboard => Uses `SuperTokens.doesSessionExist` to verify that a session exists, redirects to `websiteBasePath` (/auth) if there are no sessions.
-* http://localhost:3031/custom/auth => Uses custom props `onHandleSuccess`, `doesSessionExist`, `onHandleForgotPasswordClicked`, `onCallSignUpAPI` for a custom frontend only signin/signup. **This is useful for testing purpose, be careful when modifying this part, see the Testing Wiki**
-* http://localhost/custom-theme => Custom theme used only to document making your own frontend section in the docs.
+* `/auth?router=no-router` => Base widget without using `react-router-dom` for routing.
+* `/auth` => Base widget using `react-router-dom` for routing.
+* `/auth?theme=dark` => Base widget with dark theme.
+* `/custom-supertokens-login` => Custom route
+* `/dashboard` => Uses `SuperTokens.doesSessionExist` to verify that a session exists, redirects to `websiteBasePath` (/auth) if there are no sessions.
+* `/custom/auth` => Uses custom props `onHandleSuccess`, `doesSessionExist`, `onHandleForgotPasswordClicked`, `onCallSignUpAPI` for a custom frontend only signin/signup. **This is useful for testing purpose, be careful when modifying this part, see the Testing Wiki**
+* `/custom-theme` => Custom theme used only to document making your own frontend section in the docs.
 
 
 To watch `lib/ts` files changes, run in a new terminal:

@@ -54,7 +54,7 @@ npm run lint
 
 The linter accepts no errors! It is run by the pre-commit hook. Make sure to read the contributing guidelines from this repo to setup to pre-commit hook.
 
-Linter rules `./lib/ts/.eslintrc.js:
+Linter rules `./lib/ts/.eslintrc.js`:
 ESLint rules base was generated using legacy tslint file. It runs on `lib/ts/**/*.ts` and `lib/ts/**/*.tsx`.
  - No `console.log` => use only for debugging, if you leave logs on purpose, use `console.info`.
  - No `any` types, except in the form fields `**/validators.ts` files.

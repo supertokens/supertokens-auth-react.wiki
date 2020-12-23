@@ -69,35 +69,20 @@ ESLint rules base was generated using legacy tslint file. It runs on `lib/ts/**/
 # Conflicting libraries
 
 There is an issue with conflicting libraries when running the test application locally.
+It can also occur if trying to link this library (supertokens-auth-react) or the theme's library (supertokens-themes-react) locally to another repository for development purpose (example of supertokens-demo-react).
 
-**TL;DR: If you ever run into an error along the lines of "This issue happens when multiple instances of the same library are present" after adding a new dependency, make sure to add it to the `startTestApp` `mvClashingNodeModulesToTmp` and `moveBackNodeModules` functions.**
+See https://stackoverflow.com/questions/56021112/react-hooks-in-react-library-giving-invalid-hook-call-error for more information.
 
-Once you've cloned `supertokens-auth-react` and finished the setup (npm install in root and in test app), here is what you should have:
+In order to fix that issue:
 
-```
-.
-├── package.json
-├── lib
-├── node_modules
-│   ├── react (Peer dependency)
-│   ├── react-router-dom (Optional Dependency)
-│   ├── react-dom (Optional Dependency)
-│   ├── es-lint (Dev Dependency)
-│   ├── ...Non conflicting dependencies
-├── test
-│   ├── react-test-app
-│   │   ├── src
-│   │   ├── package.json
-│   │   ├── node_modules
-│   │   │   ├── react
-│   │   │   ├── react-router-dom
-│   │   │   ├── supertokens-auth-react ====> Link to ../../../
+## Case 1: Fix for local development with test app (./test/react-test-app)
+
+```js
+npm run link-dependencies
 ```
 
-When installed from npm registry or github, `npm` will check if `supertokens-auth-react` dependencies are resolved and link to the appropriate packages from within the `react-test-app` folder, or install them. In our case, since we are simply linking to `../../..` which already has installed dependencies, npm simply consider that `supertokens-auth-react` dependencies are sorted and continues its works.
-The problem comes in when navigating the app, there are multiple instances of React library that do not communicate with each other and the testing app starts to crash.
+## Case 2: Fix for testing linking to another repository (Example of supertokens-demo-react)
+```js
+SRC=~/path/to/supertokens-demo-react npm run link-dependencies 
+```
 
-This problem is solved by appending a `-tmp` to all clashing dependencies from the root `node_modules` folder before running the test application, hence reproducing a production environment.
-This is what `mvClashingNodeModulesToTmp` method from `./startTestApp` script does (the script is run by `npm run start`).
-
-When stopping the application, the script catches the SIGKILL event (using `trap` bash command) and runs `moveBackNodeModules` function to remove the extra `-tmp`.
